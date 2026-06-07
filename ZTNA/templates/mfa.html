@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MFA Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000428, #004e92);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+        }
+
+        .mfa-container {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 350px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: #ffffff;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            background-color: #1c1c1c;
+            color: white;
+            text-align: center;
+        }
+
+        input[type="submit"] {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            font-size: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+            box-shadow: 0 0 12px rgba(52, 152, 219, 0.6);
+        }
+
+        .otp-display {
+            margin-top: 20px;
+            font-size: 15px;
+            color: #ffeb3b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mfa-container">
+    <h2>Multi-Factor Authentication</h2>
+    <form method="POST" action="/verify_otp">
+        <input type="text" name="otp" placeholder="Enter OTP" required><br>
+        <input type="submit" value="Verify">
+    </form>
+
+    <!-- OTP Display for Testing Only -->
+    <p class="otp-display">
+        Generated OTP (for testing): <strong>{{ otp }}</strong>
+    </p>
+</div>
+
+</body>
+</html>

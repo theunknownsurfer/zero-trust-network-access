@@ -1,0 +1,7 @@
+Flask
+Flask-Login
+Flask-WTF
+bcrypt
+sqlite3
+requests
+pyotp
